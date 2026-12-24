@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gửi bạn một tấm thiệp Giáng sinh</title>
+  <meta name="description" content="Chạm để mở thiệp nhé!">
+  <meta name="robots" content="noindex, nofollow">   <!-- xin Google đừng đưa thiệp vào kết quả tìm kiếm -->
+  <meta name="theme-color" content="#03141a">
+
+  <!-- Ảnh hiện ra khi gửi link qua Messenger, Zalo... Xem README, mục "Ảnh xem trước" -->
+  <meta property="og:title" content="Gửi bạn một tấm thiệp Giáng sinh">
+  <meta property="og:description" content="Chạm để mở thiệp nhé!">
+  <meta property="og:image" content="https://musicluong.github.io/merry-christmas/images/xem-truoc.jpg">
+
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<!-- data-step: cảnh đang chiếu (xem js/card.js). data-side: trang đang xem trên điện thoại -->
+<body data-step="tree" data-side="left">
+
+  <!-- CẢNH 1: cây thông 3D -->
+  <canvas id="scene" aria-label="Cây thông Noel 3D, vuốt để xoay"></canvas>
+  <div id="hint">Chạm vào phong bì để mở thiệp</div>
+
+  <!-- CẢNH 2: cây thông mờ dần ra sau, phong bì bay lên trước -->
+  <div id="backdrop"><div class="glow"></div><div class="snow"></div><div class="snow far"></div></div>
+
+  <div id="stage">
+    <div id="envelope">
+      <div class="back"></div>
+      <div class="front">
+        <svg viewBox="0 0 320 218">
+          <defs>
+            <pattern id="flakes" width="44" height="44" patternUnits="userSpaceOnUse">
+              <path d="M11 5v12M5.800 8l10.400 6M16.200 8L5.800 14" stroke="#fff" stroke-width="1.300" stroke-linecap="round" opacity=".75"/>
+              <circle cx="33" cy="33" r="1.900" fill="#fff" opacity=".8"/><circle cx="33" cy="9" r="1.100" fill="#fff" opacity=".6"/><circle cx="10" cy="34" r="1.100" fill="#fff" opacity=".6"/>
+            </pattern>
+          </defs>
+          <path id="pocket" d="M0 12L150 122q10 7 20 0L320 12V206a12 12 0 0 1-12 12H12a12 12 0 0 1-12-12z" fill="#7fc0de"/>
+          <path d="M0 12L150 122q10 7 20 0L320 12V206a12 12 0 0 1-12 12H12a12 12 0 0 1-12-12z" fill="url(#flakes)"/>
+          <path d="M4 213L132 109M316 213L188 109" stroke="#5a9fc0" stroke-width="1.500" opacity=".7"/>
+        </svg>
+      </div>
+      <div class="flap">
+        <svg class="outer" viewBox="0 0 320 218">
+          <path d="M12 0H308a12 12 0 0 1 8 20L170 128q-10 7-20 0L4 20A12 12 0 0 1 12 0z" fill="#92cde6"/>
+          <path d="M12 0H308a12 12 0 0 1 8 20L170 128q-10 7-20 0L4 20A12 12 0 0 1 12 0z" fill="url(#flakes)"/>
+          <path d="M5 21L150 128q10 7 20 0L315 21" fill="none" stroke="#fff" stroke-width="2.500"/>
+        </svg>
+        <svg class="lining" viewBox="0 0 320 218">
+          <defs><pattern id="stripes" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><rect width="22" height="22" fill="#b3121c"/><rect width="4" height="22" fill="#fff6ec"/></pattern></defs>
+          <path d="M12 0H308a12 12 0 0 1 8 20L170 128q-10 7-20 0L4 20A12 12 0 0 1 12 0z" fill="#92cde6"/>
+          <path d="M22 0H298L168 114q-8 6-16 0z" fill="url(#stripes)"/>
+        </svg>
+      </div>
+      <svg class="bow" viewBox="0 0 120 120">
+        <g class="tail left"><path d="M56 56C48 74 38 88 26 104l15-3 7 13C56 96 61 78 63 60z" fill="#a40f19"/></g>
+        <g class="tail right"><path d="M64 56c8 18 18 32 30 48l-15-3-7 13C64 96 59 78 57 60z" fill="#b3121c"/></g>
+        <g class="loop left"><path d="M60 52C44 26 14 18 8 34S16 78 60 56z" fill="#cf1c28"/><path d="M58 53C42 40 24 36 20 44s12 18 38 10z" fill="#8c0b14"/><path d="M14 30C30 26 48 38 58 51" fill="none" stroke="#fff6ec" stroke-width="2.500"/></g>
+        <g class="loop right"><path d="M60 52C76 26 106 18 112 34S104 78 60 56z" fill="#cf1c28"/><path d="M62 53C78 40 96 36 100 44s-12 18-38 10z" fill="#8c0b14"/><path d="M106 30C90 26 72 38 62 51" fill="none" stroke="#fff6ec" stroke-width="2.500"/></g>
+        <g class="knot"><rect x="48" y="42" width="24" height="24" rx="8" fill="#e02c38"/><path d="M55 44v20M65 44v20" stroke="#fff6ec" stroke-width="2"/></g>
+      </svg>
+      <button id="openButton" aria-label="Mở thiệp"></button>
+    </div>
+
+    <!-- TẤM THIỆP: "page" là trang phải, "cover" là tờ bìa quay quanh gáy -->
+    <div id="card" role="dialog" aria-label="Thiệp Giáng sinh">
+      <div class="page" id="page" tabindex="-1">
+        <img src="images/phai.jpg" alt="Chúc Quỳnh có một mùa lễ an lành và ấm áp. Mong bạn luôn giữ được nguồn năng lượng tích cực, biết yêu thương bản thân, dành nhiều thời gian hơn cho chính mình và những người thân yêu nhé! Merry Christmas, Nhạc">
+      </div>
+      <div class="cover">
+        <div class="outside"><img src="images/bia.jpg" alt="Bìa thiệp Merry Christmas có hình người tuyết"></div>
+        <div class="inside"><img src="images/trai.jpg" alt="Gửi Quỳnh, Dù mới quen nhau chưa lâu, mình thật sự rất vui vì đã có những khoảng thời gian cùng ngồi học và trò chuyện với bạn. Đặc biệt, tối nay lại có thêm một người bạn đồng hành đi xem phim, khiến mùa Giáng sinh năm nay trở nên ấm áp và đáng nhớ hơn một chút."></div>
+      </div>
+    </div>
+    <div id="burst"></div>
+  </div>
+
+  <div id="cardButtons">
+    <button id="turn">Trang sau</button>
+    <button id="close">Khép thiệp lại</button>
+  </div>
+
+  <!-- NHẠC: nút mở bài hát trên YouTube (link nằm trong js/config.js) -->
+  <a id="song" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/></svg>Nghe bài hát</a>
+
+  <div class="controls">
+    <button id="sound" class="off" aria-label="Bật nhạc"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wave" d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/><path class="mute" d="M17 9.500l5 5M22 9.500l-5 5"/></svg></button>
+    <button id="replay" aria-label="Phát lại từ đầu"><svg viewBox="0 0 24 24"><path d="M4 5v5h5M4.600 10A8 8 0 1 1 4 14"/></svg></button>
+    <button id="pause" aria-label="Tạm dừng"><svg viewBox="0 0 24 24"><path id="pauseIcon" d="M9 6v12M15 6v12"/></svg></button>
+  </div>
+
+  <!-- Thứ tự quan trọng: cài đặt → thiệp → nhạc → thư viện 3D → cây thông -->
+  <script src="js/config.js"></script>
+  <script src="js/card.js"></script>
+  <script src="js/music.js"></script>
+  <script src="vendor/three.min.js"></script>
+  <script src="js/tree.js"></script>
+</body>
+</html>
